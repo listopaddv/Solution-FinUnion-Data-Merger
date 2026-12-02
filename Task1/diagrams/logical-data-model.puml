@@ -1,0 +1,41 @@
+@startuml
+title Концептуальная ER-диаграмма FinUnion и RetailBank
+
+hide circle
+hide empty members
+skinparam linetype ortho
+skinparam minClassWidth 110
+skinparam padding 5
+skinparam defaultFontSize 15
+skinparam nodesep 104
+skinparam ranksep 85
+
+entity "Клиент" as Customer
+entity "Продукт" as Product
+entity "Справочник" as Reference
+entity "Обращение" as CustomerCase
+entity "Договор" as Contract
+entity "Счёт" as Account
+entity "Кредит" as Loan
+entity "Карта" as Card
+entity "Платёж" as Payment
+entity "Транзакция" as Transaction
+
+Customer }|--o{ Contract : участие
+Product ||--o{ Contract : условия продукта
+Customer |o--o{ CustomerCase : подача
+Contract |o-left-o{ CustomerCase : предмет обращения
+Reference |o--o{ Customer : сегмент клиента
+Reference ||--o{ Account : валюта счёта
+
+Contract ||-right-o{ Account : открытие счёта
+Contract ||--o{ Loan : выдача кредита
+Contract ||--o{ Card : выпуск карты
+Account ||--o{ Card : привязка карты
+
+Account }|--o{ Payment : списание / зачисление\n(1 или 2 счёта на платёж)
+Account ||--o{ Transaction : движение по счёту
+Card |o--o{ Transaction : карточная операция
+Payment |o--o{ Transaction : исполнение платежа
+
+@enduml
